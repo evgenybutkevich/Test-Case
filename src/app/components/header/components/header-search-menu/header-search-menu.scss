@@ -1,0 +1,100 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.header-search-menu {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 0.25rem;
+  overflow: hidden;
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 13.5rem;
+    padding-top: 1.25rem;
+    border-right-color: #e1e4e6;
+    border-right-style: solid;
+    border-right-width: 1px;
+  }
+
+  &__history-title {
+    padding: 0 1rem;
+    color: #7f878c;
+  }
+
+  &__history-items {
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+
+    /* Hide scrollbar for IE, Edge, and Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+
+    /* Hide scrollbar for Chrome, Safari, and Opera (WebKit browsers) */
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__history-item {
+    padding: 0.375rem 1rem;
+    color: #2a3033;
+    cursor: pointer;
+    transition: background 100ms ease-in-out;
+
+    &:hover {
+      background: #e6e6e6;
+    }
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.25rem;
+  }
+
+  &__author {
+    padding: 0.875rem 1rem;
+    border: 1px solid #e1e4e6;
+    border-radius: 0.25rem;
+    outline: 0;
+  }
+
+  &__checkbox-group {
+    display: flex;
+  }
+
+  &__checkbox-wrapper {
+    padding: 0.375rem 0.75rem;
+  }
+
+  @media screen and (max-width: 414px) {
+    &__right {
+      width: 100%;
+      padding: 1.5rem;
+    }
+
+    &__checkbox-group {
+      flex-direction: column;
+    }
+  }
+
+  @media screen and (min-width: 415px) {
+    box-shadow: 0 0.125rem 0.5rem #00000040;
+
+    &__right {
+      padding: 1.25rem 0.5rem 1.25rem 1.25rem;
+    }
+
+    &__checkbox-group {
+      column-gap: 0.5rem;
+    }
+  }
+}

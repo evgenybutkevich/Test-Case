@@ -1,0 +1,55 @@
+<div class="header">
+  <div class="header__left">
+    <img alt="burger" class="header__burger mobile" src="header/menu.png" />
+
+    <img alt="logo" class="header__logo" src="header/logo.png" />
+
+    <div appClickOutside class="header__search-area desktop" (clickOutside)="collapseSearch()">
+      <div class="header__items">
+        @for (item of items(); track item.text) {
+          <app-header-item [item]="item" />
+        }
+      </div>
+
+      <div class="header__actions">
+        <app-header-action icon="search" (click)="expandSearch()" />
+      </div>
+
+      <div class="header__search-wrapper" [class.expanded]="isSearchExpanded()">
+        <app-header-search (focus)="expandSearchMenu()" />
+      </div>
+
+      <div class="header__search-menu-wrapper" [class.expanded]="isSearchMenuExpanded()" (click)="$event.stopPropagation()">
+        <app-header-search-menu />
+      </div>
+    </div>
+
+    <div class="header__actions desktop">
+      <app-header-action icon="add" />
+    </div>
+  </div>
+
+  <div class="header__right">
+    <div class="header__actions">
+      <app-header-action class="mobile" icon="add" />
+      <app-header-action class="mobile" icon="history" />
+      <app-header-action class="mobile" icon="search" (click)="expandMobileMenu()" />
+
+      <app-header-action icon="notifications" />
+
+      <app-header-avatar class="desktop" image="header/avatar.jpg" />
+    </div>
+  </div>
+
+  <div class="header__mobile-menu mobile" [class.expanded]="isMobileMenuExpanded()">
+    <div class="header__mobile-search-wrapper">
+      <app-header-action icon="arrow-back" (click)="collapseMobileMenu()" />
+
+      <app-header-search />
+    </div>
+
+    <div class="header__mobile-search-menu-wrapper">
+      <app-header-search-menu />
+    </div>
+  </div>
+</div>

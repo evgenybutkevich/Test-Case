@@ -1,0 +1,21 @@
+.header-item {
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  padding: 1rem 1rem 1rem 0.75rem;
+  cursor: pointer;
+  transition: background 100ms ease-in-out;
+
+  &:hover {
+    background: #107ecc;
+  }
+
+  &__icon {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+
+  &__text {
+    color: #ffffff;
+  }
+}

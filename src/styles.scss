@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.desktop {
+  @media screen and (max-width: 414px) {
+    display: none !important;
+  }
+}
+
+.mobile {
+  @media screen and (min-width: 415px) {
+    display: none !important;
+  }
+}
+
+.text {
+  font-family: Roboto;
+
+  &_body {
+    font-size: 0.875rem;
+    letter-spacing: 0.0025em;
+    line-height: 1.25rem;
+  }
+
+  &_caption {
+    font-size: 0.6875rem;
+    letter-spacing: 0.001em;
+    line-height: 0.875;
+  }
+}

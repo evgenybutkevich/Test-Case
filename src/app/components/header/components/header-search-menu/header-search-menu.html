@@ -1,0 +1,33 @@
+<div class="header-search-menu">
+  <div class="header-search-menu__left desktop">
+    <span class="header-search-menu__history-title text text_caption">{{ historyTitle() }}</span>
+
+    <div class="header-search-menu__history-items">
+      @for (item of historyItems(); track item) {
+        <span class="header-search-menu__history-item text text_body">{{ item }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="header-search-menu__right">
+    <input class="header-search-menu__author text text_body" [placeholder]="authorPlaceholder()" type="text" />
+
+    <div class="header-search-menu__checkbox-group">
+      @for (label of authorItems(); track label) {
+        <ng-container *ngTemplateOutlet="checkboxWrapperRef; context: { label }"></ng-container>
+      }
+    </div>
+
+    <div class="header-search-menu__checkbox-group">
+      @for (label of constraintItems(); track label) {
+        <ng-container *ngTemplateOutlet="checkboxWrapperRef; context: { label }"></ng-container>
+      }
+    </div>
+  </div>
+</div>
+
+<ng-template #checkboxWrapperRef let-label="label">
+  <div class="header-search-menu__checkbox-wrapper">
+    <app-checkbox [label]="label" />
+  </div>
+</ng-template>
